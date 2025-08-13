@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { 
   Zap, 
   Palette, 
@@ -15,7 +16,11 @@ import {
   Smartphone,
   Sparkles,
   Settings,
-  Crown
+  Crown,
+  Search,
+  BarChart3,
+  FileText,
+  TrendingUp
 } from "lucide-react";
 
 // Import advanced feature components
@@ -26,6 +31,10 @@ import AnimationStudio from "./AnimationStudio";
 import IntegrationHub from "./IntegrationHub";
 import CollaborationPanel from "./CollaborationPanel";
 import CodeExporter from "./CodeExporter";
+import SEOOptimizer from "./SEOOptimizer";
+import PerformanceMonitor from "./PerformanceMonitor";
+import AnalyticsDashboard from "./AnalyticsDashboard";
+import FormBuilder from "./FormBuilder";
 
 const advancedFeatures = [
   {
@@ -83,6 +92,38 @@ const advancedFeatures = [
     icon: Code,
     color: "bg-slate-500",
     premium: false
+  },
+  {
+    id: "seo",
+    name: "SEO Optimizer",
+    description: "Search engine optimization tools",
+    icon: Search,
+    color: "bg-emerald-500",
+    premium: true
+  },
+  {
+    id: "performance",
+    name: "Performance Monitor",
+    description: "Speed and optimization tracking",
+    icon: TrendingUp,
+    color: "bg-yellow-500",
+    premium: true
+  },
+  {
+    id: "analytics",
+    name: "Analytics Dashboard",
+    description: "Traffic and user insights",
+    icon: BarChart3,
+    color: "bg-cyan-500",
+    premium: true
+  },
+  {
+    id: "forms",
+    name: "Form Builder",
+    description: "Advanced form creation tool",
+    icon: FileText,
+    color: "bg-violet-500",
+    premium: false
   }
 ];
 
@@ -107,6 +148,7 @@ export default function AdvancedFeaturesHub({
 }: AdvancedFeaturesHubProps) {
   const [activeFeature, setActiveFeature] = useState<string | null>(null);
   const [hubOpen, setHubOpen] = useState(false);
+  const [timeRange, setTimeRange] = useState("30d");
 
   const renderFeatureContent = () => {
     switch (activeFeature) {
@@ -129,6 +171,14 @@ export default function AdvancedFeaturesHub({
         return <CollaborationPanel projectId="demo-project" />;
       case "export":
         return <CodeExporter projectData={projectData} />;
+      case "seo":
+        return <SEOOptimizer projectData={projectData} />;
+      case "performance":
+        return <PerformanceMonitor projectData={projectData} />;
+      case "analytics":
+        return <AnalyticsDashboard timeRange={timeRange} onTimeRangeChange={setTimeRange} />;
+      case "forms":
+        return <FormBuilder onFormSave={(form) => console.log("Form saved:", form)} />;
       default:
         return null;
     }
@@ -163,33 +213,37 @@ export default function AdvancedFeaturesHub({
             <div className="w-80 border-r border-slate-200 pr-6">
               <div className="space-y-3">
                 <h3 className="font-semibold text-slate-800 mb-4">Available Features</h3>
-                {advancedFeatures.map((feature) => {
-                  const Icon = feature.icon;
-                  return (
-                    <Button
-                      key={feature.id}
-                      variant={activeFeature === feature.id ? "default" : "ghost"}
-                      className="w-full justify-start p-4 h-auto"
-                      onClick={() => setActiveFeature(feature.id)}
-                      data-testid={`feature-${feature.id}`}
-                    >
-                      <div className="flex items-center space-x-3">
-                        <div className={`p-2 ${feature.color} rounded-lg`}>
-                          <Icon className="w-5 h-5 text-white" />
-                        </div>
-                        <div className="text-left flex-1">
-                          <div className="flex items-center space-x-2">
-                            <span className="font-medium text-sm">{feature.name}</span>
-                            {feature.premium && (
-                              <Crown className="w-3 h-3 text-yellow-500" />
-                            )}
+                <ScrollArea className="h-96">
+                  <div className="space-y-2">
+                    {advancedFeatures.map((feature) => {
+                      const Icon = feature.icon;
+                      return (
+                        <Button
+                          key={feature.id}
+                          variant={activeFeature === feature.id ? "default" : "ghost"}
+                          className="w-full justify-start p-3 h-auto"
+                          onClick={() => setActiveFeature(feature.id)}
+                          data-testid={`feature-${feature.id}`}
+                        >
+                          <div className="flex items-center space-x-3">
+                            <div className={`p-2 ${feature.color} rounded-lg`}>
+                              <Icon className="w-4 h-4 text-white" />
+                            </div>
+                            <div className="text-left flex-1">
+                              <div className="flex items-center space-x-2">
+                                <span className="font-medium text-xs">{feature.name}</span>
+                                {feature.premium && (
+                                  <Crown className="w-3 h-3 text-yellow-500" />
+                                )}
+                              </div>
+                              <p className="text-xs text-slate-500 mt-1 line-clamp-2">{feature.description}</p>
+                            </div>
                           </div>
-                          <p className="text-xs text-slate-500 mt-1">{feature.description}</p>
-                        </div>
-                      </div>
-                    </Button>
-                  );
-                })}
+                        </Button>
+                      );
+                    })}
+                  </div>
+                </ScrollArea>
               </div>
               
               {/* Feature Stats */}
@@ -199,17 +253,21 @@ export default function AdvancedFeaturesHub({
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
+                    <div className="flex justify-between text-xs">
                       <span>Templates Used</span>
                       <span className="font-mono">3/10</span>
                     </div>
-                    <div className="flex justify-between text-sm">
+                    <div className="flex justify-between text-xs">
                       <span>Assets Stored</span>
                       <span className="font-mono">25/100</span>
                     </div>
-                    <div className="flex justify-between text-sm">
+                    <div className="flex justify-between text-xs">
                       <span>Collaborators</span>
                       <span className="font-mono">2/5</span>
+                    </div>
+                    <div className="flex justify-between text-xs">
+                      <span>Forms Created</span>
+                      <span className="font-mono">8/∞</span>
                     </div>
                   </div>
                   <Button className="w-full mt-4" size="sm" variant="outline" data-testid="button-upgrade-plan">
