@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import ComponentSidebar from "@/components/ComponentSidebar";
 import Canvas from "@/components/Canvas";
 import PropertiesPanel from "@/components/PropertiesPanel";
+import AdvancedFeaturesHub from "@/components/AdvancedFeatures/AdvancedFeaturesHub";
 import { Button } from "@/components/ui/button";
 import { Plus, HelpCircle } from "lucide-react";
 
@@ -10,6 +11,27 @@ export default function Home() {
   const [selectedElement, setSelectedElement] = useState<string | null>(null);
   const [canvasZoom, setCanvasZoom] = useState(75);
   const [deviceMode, setDeviceMode] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const [projectData, setProjectData] = useState({
+    name: "My Website",
+    elements: [],
+    styles: {},
+    assets: []
+  });
+
+  const handleSelectTemplate = (template: any) => {
+    console.log("Selected template:", template);
+    // Implementation for applying template
+  };
+
+  const handleSelectAsset = (asset: any) => {
+    console.log("Selected asset:", asset);
+    // Implementation for adding asset to project
+  };
+
+  const handleIntegrationConnect = (integration: any) => {
+    console.log("Connected integration:", integration);
+    // Implementation for connecting integration
+  };
 
   return (
     <div className="h-screen bg-slate-50 font-inter flex flex-col">
@@ -30,6 +52,17 @@ export default function Home() {
         />
         <PropertiesPanel selectedElement={selectedElement} />
       </div>
+
+      {/* Advanced Features Hub */}
+      <AdvancedFeaturesHub
+        selectedElement={selectedElement}
+        deviceMode={deviceMode}
+        onDeviceModeChange={setDeviceMode}
+        onSelectTemplate={handleSelectTemplate}
+        onSelectAsset={handleSelectAsset}
+        onIntegrationConnect={handleIntegrationConnect}
+        projectData={projectData}
+      />
 
       {/* Floating Action Buttons */}
       <div className="fixed bottom-6 right-6 flex flex-col space-y-3 z-50">
